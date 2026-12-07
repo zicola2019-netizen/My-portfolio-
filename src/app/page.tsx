@@ -5,11 +5,11 @@ const projects = [
     title: "Smart Helmet & Smart Vest",
     image: "/shots/helmet.png",
     tag: "Live dashboard",
-    body: "A worker-safety system for hazardous sites. The helmet and vest carry ten sensors (temperature, humidity, gas, heart rate, SpO2, light, noise, distance, fall and helmet-worn), and an ESP32 publishes every reading to Firebase Realtime Database. The dashboard scores the worker's safety from those channels and escalates to a WhatsApp alert with a map pin when a reading crosses its limit.",
+    body: "A worker-safety system for hazardous sites. The helmet and vest carry ten sensors (temperature, humidity, gas, heart rate, SpO2, light, noise, distance, fall and helmet-worn), and the dashboard reads all ten from Firebase Realtime Database. It scores the worker's safety from those channels, and one button sends a WhatsApp SOS pre-filled with the reason and a map link.",
     points: [
-      "One rules engine drives the live dashboard, the alert state and the 3D view, so a sensor in danger reads red everywhere at once.",
-      "3D worker model you can click to inspect any sensor on the body.",
-      "Built-in sensor simulator, so the whole system demos without hardware.",
+      "One rules engine scores the dashboard, the alert banner, the 3D view and the analysis route, so a sensor in danger reads red everywhere at once.",
+      "3D worker model: click a sensor on the body to see its reading.",
+      "A simulator page feeds the same engine, so the system demos without hardware.",
     ],
     chips: ["ESP32", "Firebase Realtime DB", "Next.js", "TypeScript", "Vercel"],
     live: "https://smart-helmet-enterprise-dash.vercel.app",
@@ -21,13 +21,12 @@ const projects = [
     title: "Human & Environmental Safety Station",
     image: "/shots/station.png",
     tag: "Dashboard",
-    body: "An ESP32 node streams temperature, humidity, gas concentration and pulse to ThingSpeak. The dashboard polls the channel every five seconds, plots the last twenty samples, maps where the reading came from, and sends the current values to Llama 3 through Groq for a plain-language safety verdict and next steps.",
+    body: "An ESP32 node publishes temperature, humidity, gas concentration and pulse to ThingSpeak. The dashboard polls that channel every five seconds, plots the last twenty samples, shows the station on a map, and sends the current values to a language model on Groq for a plain-language verdict.",
     points: [
-      "Live telemetry on a five-second refresh, with a hard alarm state on gas or pulse.",
-      "AI diagnostics written from the actual sensor values, not a fixed script.",
-      "One-tap WhatsApp alert carrying a Google Maps link to the reading.",
+      "Five-second refresh, with the device's own alarm flag driving the banner and the gas and pulse tiles turning red out of band.",
+      "Diagnostics written from the current sensor values, not a fixed script.",
     ],
-    chips: ["ESP32", "ThingSpeak API", "Groq / Llama 3", "Next.js", "TypeScript"],
+    chips: ["ESP32", "ThingSpeak API", "Groq (gpt-oss-120b)", "Next.js", "TypeScript"],
     live: null as string | null,
     source: "https://github.com/zicola2019-netizen/Humanity-Environmental-Station",
   },
@@ -37,26 +36,26 @@ const projects = [
     title: "Smart Wearable Health UI",
     image: "/shots/wearable.png",
     tag: "Interactive demo",
-    body: "A watch-and-phone interface for a health wearable: heart rate and SpO2 on the wrist, the same numbers plus a one-hour trend on the phone, and an assistant whose advice changes with the wearer's state: rest, sleep, stress or a detected fall. The fall state escalates to a WhatsApp SOS with the vitals attached.",
+    body: "A watch-and-phone interface for a health wearable: heart rate and SpO2 on the wrist, the same numbers plus a rolling trend on the phone, and advice that changes with the wearer's state: rest, sleep, stress or a detected fall. The fall state opens a WhatsApp SOS pre-filled with the vitals.",
     points: [
       "Four device states drive every surface at once: watch face, phone cards, charts and alert.",
-      "Charts drawn from a rolling window, with the emergency path wired to a real SOS link.",
+      "Charts drawn from a rolling window; the emergency path opens a real SOS link.",
     ],
-    chips: ["HTML", "CSS", "JavaScript", "Chart.js", "Next.js"],
+    chips: ["Next.js", "TypeScript", "SVG charts", "CSS"],
     live: null as string | null,
     source: "https://github.com/zicola2019-netizen/Health-Wearable",
   },
 ];
 
 const stack = [
-  { group: "Languages", items: ["Python", "TypeScript", "JavaScript", "C++ (Arduino)", "SQL"] },
+  { group: "Languages", items: ["Python", "TypeScript", "JavaScript"] },
   { group: "Web", items: ["Next.js (App Router)", "React", "HTML & CSS", "Tailwind CSS"] },
   {
     group: "Hardware & data",
-    items: ["ESP32", "Arduino", "Sensor integration", "Firebase Realtime DB", "ThingSpeak", "REST APIs"],
+    items: ["ESP32", "Sensor integration", "Firebase Realtime DB", "ThingSpeak", "REST APIs"],
   },
-  { group: "AI", items: ["Groq (Llama 3)", "Gemini API", "Prompt-driven analysis"] },
-  { group: "Tools", items: ["Git & GitHub", "GitHub Actions", "Vercel", "Linux"] },
+  { group: "AI", items: ["Groq (gpt-oss-120b)", "Prompt design for structured readings"] },
+  { group: "Tools", items: ["Git & GitHub", "Vercel", "npm"] },
 ];
 
 const ArrowIcon = () => (
@@ -135,7 +134,7 @@ export default function Home() {
                 Currently <b>smart helmet &amp; vest, defending Jan 2027</b>
               </span>
               <span>
-                Working in <b>Next.js, TypeScript, Python, C++</b>
+                Working in <b>Next.js, TypeScript, Python</b>
               </span>
               <span>
                 Reachable at <b>Zicola2019@gmail.com</b>
@@ -231,10 +230,9 @@ export default function Home() {
                   right threshold, a 3D view that shows which sensor is in trouble.
                 </p>
                 <p>
-                  Most of what I build is end-to-end by necessity. Nobody else is writing the
-                  firmware, the data path and the interface, so <strong>I care about the seams
-                  between them</strong>: the part where a stale reading or a dropped connection turns
-                  a good dashboard into a wrong one.
+                  The work I take on is end-to-end: the device, the data path and the interface. That
+                  is why <strong>I care about the seams between them</strong>, the part where a stale
+                  reading or a dropped connection turns a good dashboard into a wrong one.
                 </p>
               </div>
               <dl className="dl">
