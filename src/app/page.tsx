@@ -20,7 +20,7 @@ const projects = [
     kicker: "Environmental monitoring · 2026",
     title: "Human & Environmental Safety Station",
     image: "/shots/station.png",
-    tag: "Live dashboard",
+    tag: "Dashboard",
     body: "An ESP32 node streams temperature, humidity, gas concentration and pulse to ThingSpeak. The dashboard polls the channel every five seconds, plots the last twenty samples, maps where the reading came from, and sends the current values to Llama 3 through Groq for a plain-language safety verdict and next steps.",
     points: [
       "Live telemetry on a five-second refresh, with a hard alarm state on gas or pulse.",
