@@ -3,38 +3,24 @@ const projects = [
     id: "helmet",
     kicker: "Graduation project · defending January 2027",
     title: "Smart Helmet & Smart Vest",
-    image: "/shots/helmet.png",
+    image: "shots/helmet.png",
     tag: "Live dashboard",
-    body: "A worker-safety system for hazardous sites. The helmet and vest carry ten sensors (temperature, humidity, gas, heart rate, SpO2, light, noise, distance, fall and helmet-worn), and the dashboard reads all ten from Firebase Realtime Database. It scores the worker's safety from those channels, and one button sends a WhatsApp SOS pre-filled with the reason and a map link.",
+    body: "A worker-safety system for hazardous sites. Ten sensors on the helmet and vest (temperature, humidity, gas, heart rate, SpO2, light, noise, distance, fall and helmet-worn) publish over Wi-Fi into Firebase Realtime Database, and the dashboard reads all ten channels live.",
     points: [
-      "One rules engine scores the dashboard, the alert banner, the 3D view and the analysis route, so a sensor in danger reads red everywhere at once.",
-      "3D worker model: click a sensor on the body to see its reading.",
-      "A simulator page feeds the same engine, so the system demos without hardware.",
+      "Every threshold lives in one rules file, and the status strip, alert banner, top card, sensor matrix and 3D tags all evaluate through it, so no two screens can disagree.",
+      "The top card always shows the worst active reading, so a channel that slips into danger takes over the panel instead of waiting to be noticed.",
+      "3D worker view: click a sensor on the body to read it, and the part glows red when its channel is in danger.",
+      "One button sends a WhatsApp SOS with the reason and a Google Maps location link. A simulator page drives the same engine, so the dashboard demos without the hardware.",
     ],
     chips: ["ESP32", "Firebase Realtime DB", "Next.js", "TypeScript", "Vercel"],
     live: "https://smart-helmet-enterprise-dash.vercel.app",
     source: "https://github.com/zicola2019-netizen/Smart-Helmet-Enterprise-Dash",
   },
   {
-    id: "station",
-    kicker: "Environmental monitoring · 2026",
-    title: "Human & Environmental Safety Station",
-    image: "/shots/station.png",
-    tag: "Dashboard",
-    body: "An ESP32 node publishes temperature, humidity, gas concentration and pulse to ThingSpeak. The dashboard polls that channel every five seconds, plots the last twenty samples, shows the station on a map, and sends the current values to a language model on Groq for a plain-language verdict.",
-    points: [
-      "Five-second refresh, with the device's own alarm flag driving the banner and the gas and pulse tiles turning red out of band.",
-      "Diagnostics written from the current sensor values, not a fixed script.",
-    ],
-    chips: ["ESP32", "ThingSpeak API", "Groq (gpt-oss-120b)", "Next.js", "TypeScript"],
-    live: null as string | null,
-    source: "https://github.com/zicola2019-netizen/Humanity-Environmental-Station",
-  },
-  {
     id: "wearable",
     kicker: "Interface design · 2026",
     title: "Smart Wearable Health UI",
-    image: "/shots/wearable.png",
+    image: "shots/wearable.png",
     tag: "Interactive demo",
     body: "A watch-and-phone interface for a health wearable: heart rate and SpO2 on the wrist, the same numbers plus a rolling trend on the phone, and advice that changes with the wearer's state: rest, sleep, stress or a detected fall. The fall state opens a WhatsApp SOS pre-filled with the vitals.",
     points: [
@@ -42,7 +28,7 @@ const projects = [
       "Charts drawn from a rolling window; the emergency path opens a real SOS link.",
     ],
     chips: ["Next.js", "TypeScript", "SVG charts", "CSS"],
-    live: null as string | null,
+    live: "https://zicola2019-netizen.github.io/Health-Wearable/",
     source: "https://github.com/zicola2019-netizen/Health-Wearable",
   },
 ];
@@ -147,7 +133,7 @@ export default function Home() {
           <section id="work">
             <div className="section-head">
               <h2>Selected work</h2>
-              <p>three systems, designed, built and shipped</p>
+              <p>two systems, built and running</p>
             </div>
 
             {projects.map((p) => (
