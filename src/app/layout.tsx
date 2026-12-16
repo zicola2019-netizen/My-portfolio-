@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://mina-portfolio.vercel.app"),
   title: "Mina Youssef · IoT systems, firmware and web interfaces",
   description:
-    "Computer and electronics engineering student in Egypt building end-to-end IoT systems: ESP32 firmware, real-time data pipelines, and the web dashboards that make the readings usable.",
+    "Electronics and computers engineering student in Egypt building end-to-end IoT systems: ESP32 firmware, real-time data pipelines, and the web dashboards that make the readings usable.",
   keywords: [
     "Mina Youssef",
     "IoT engineer",
