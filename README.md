@@ -1,6 +1,6 @@
 # Portfolio
 
-Personal site for Mina Youssef: computer and electronics engineering student, building IoT
+Personal site for Mina Youssef: electronics and computers engineering student, building IoT
 systems end to end.
 
 **Stack:** Next.js (App Router), TypeScript, plain CSS. No UI kit, no template.
