@@ -11,6 +11,7 @@ const projects = [
       "The top card always shows the worst active reading, so a channel that slips into danger takes over the panel instead of waiting to be noticed.",
       "3D worker view: click a sensor on the body to read it, and the part glows red when its channel is in danger.",
       "One button sends a WhatsApp SOS with the reason and a Google Maps location link. A simulator page drives the same engine, so the dashboard demos without the hardware.",
+      "The same readings feed a trained alert-level model behind the dashboard's own API route (/api/predict): it scores the 11 channels it takes as inputs and returns its class probabilities next to the rule engine's verdict.",
     ],
     chips: ["ESP32", "Firebase Realtime DB", "Next.js", "TypeScript", "Vercel"],
     live: "https://smart-helmet-enterprise-dash.vercel.app",
@@ -92,7 +93,7 @@ export default function Home() {
       <main id="top">
         <div className="wrap">
           <section className="hero">
-            <p className="eyebrow">Computer &amp; electronics engineering · Egypt</p>
+            <p className="eyebrow">Electronics &amp; computers engineering · Egypt</p>
             <h1 className="name">Mina Youssef</h1>
             <p className="lede">
               I build IoT systems end to end: the firmware on the device, the pipeline that carries
@@ -205,7 +206,7 @@ export default function Home() {
             <div className="about-grid">
               <div>
                 <p>
-                  I&apos;m a computer and electronics engineering student at the International Academy
+                  I&apos;m an electronics and computers engineering student at the International Academy
                   for Engineering and Media Sciences in Egypt. My graduation project defends in
                   January 2027.
                 </p>
@@ -224,7 +225,7 @@ export default function Home() {
               <dl className="dl">
                 <div>
                   <dt>Education</dt>
-                  <dd>Computer &amp; Electronics Engineering</dd>
+                  <dd>Electronics &amp; Computers Engineering</dd>
                 </div>
                 <div>
                   <dt>Focus</dt>
