@@ -93,7 +93,7 @@ export default function Home() {
       <main id="top">
         <div className="wrap">
           <section className="hero">
-            <p className="eyebrow">Electronics &amp; computers engineering · Egypt</p>
+            <p className="eyebrow">Electronics and Computers Engineering · Egypt</p>
             <h1 className="name">Mina Youssef</h1>
             <p className="lede">
               I build IoT systems end to end: the firmware on the device, the pipeline that carries
@@ -206,7 +206,7 @@ export default function Home() {
             <div className="about-grid">
               <div>
                 <p>
-                  I&apos;m an electronics and computers engineering student at the International Academy
+                  I&apos;m an Electronics and Computers Engineering student at the International Academy
                   for Engineering and Media Sciences in Egypt. My graduation project defends in
                   January 2027.
                 </p>
@@ -225,7 +225,7 @@ export default function Home() {
               <dl className="dl">
                 <div>
                   <dt>Education</dt>
-                  <dd>Electronics &amp; Computers Engineering</dd>
+                  <dd>Electronics and Computers Engineering</dd>
                 </div>
                 <div>
                   <dt>Focus</dt>
